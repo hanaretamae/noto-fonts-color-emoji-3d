@@ -1,10 +1,10 @@
-# 導入と更新
+# Installation and updates
 
-[English](usage.en.md) · **日本語**
+**English** · [日本語](usage.ja.md)
 
 ## NixOS
 
-flake の inputs に次を追加します。
+Add the following entry to your flake’s `inputs`.
 
 ```nix
 noto-fonts-color-emoji-3d = {
@@ -13,24 +13,28 @@ noto-fonts-color-emoji-3d = {
 };
 ```
 
-`inputs` をモジュールに渡し、次のように設定します。通常版の Noto Color Emoji と同じファミリー名を使うため、同時にインストールするとどちらが選ばれるかは環境に依存します。
+Pass `inputs` to your NixOS module and configure the default emoji font as shown below. The 3D and standard versions share the family name `Noto Color Emoji`. If you install both, the selected version depends on your environment.
 
 ```nix
 fonts.packages = [ inputs.noto-fonts-color-emoji-3d.packages.x86_64-linux.default ];
 fonts.fontconfig.defaultFonts.emoji = [ "Noto Color Emoji" ];
 ```
 
-利用側で `nix flake update noto-fonts-color-emoji-3d` を実行し、NixOS を再構築すると更新が反映されます。
+To pick up an update, run `nix flake update noto-fonts-color-emoji-3d` in your configuration repository and rebuild NixOS.
 
-## 画像と表示位置
+## Image size and alignment
 
-上流の Noto-3D-192.ttf は複数のサイズの画像を sbix 形式で収録しています。描画エンジンによって縦位置に差が出るため、[変換処理](convert.py) は通常版の Noto Color Emoji と同じ 109 ppem の CBDT/CBLC を生成します。ベースラインより上に 101 px、下に 27 px を割り当てます。192 px の画像では上側の値が符号付き 8 ビットに収まらないため、上流が収録する 128 px の PNG をそのまま使います。
+The upstream `Noto-3D-192.ttf` contains several image sizes in the sbix format. Rendering engines can position these images at different heights. The [converter](convert.py) generates a CBDT/CBLC font with the same metrics as standard Noto Color Emoji at 109 pixels per em. Each image extends 101 px above the baseline and 27 px below it.
 
-## 自動更新
+The vertical bearing for a 192 px image would exceed the signed 8-bit range allowed by CBDT. The converter therefore uses the original 128 px PNGs without resampling them.
 
-[GitHub Actions](.github/workflows/update.yml) が毎週月曜日に [最新リリース](https://github.com/googlefonts/noto-emoji/releases/latest) を確認します。タグと 3D 版のバージョンは別々に取得し、Git LFS に記録された SHA-256 を使って Nix がダウンロードを検証します。毎月最初の月曜日には、この flake 単体で使う nixpkgs も更新します。ビルドに成功し、差分がある場合だけ main にコミットします。
+## Automatic updates
 
-手元ではリポジトリのルートで次を実行します。
+Every Monday, [GitHub Actions](.github/workflows/update.yml) checks the [latest upstream release](https://github.com/googlefonts/noto-emoji/releases/latest). The updater reads the release tag and the 3D font version separately. Nix verifies the download against the SHA-256 hash recorded in Git LFS.
+
+On the first Monday of each month, the workflow also updates the nixpkgs input for standalone builds. It commits changes to `main` only if the build succeeds and there are changes to publish.
+
+To check for a font update locally, run these commands from the root of this repository.
 
 ```sh
 python3 update.py

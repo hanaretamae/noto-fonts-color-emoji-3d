@@ -12,7 +12,7 @@ nix build github:hanaretamae/noto-fonts-color-emoji-3d
 
 フォントは `result/share/fonts/truetype/NotoColorEmoji-3D.ttf` に生成されます。
 
-NixOS の設定、CBDT/CBLC 形式への変換、自動更新については、[導入と更新](usage.md) を参照してください。
+NixOS の設定、CBDT/CBLC 形式への変換、自動更新については、[導入と更新](usage.ja.md) を参照してください。
 
 ## ライセンス
 

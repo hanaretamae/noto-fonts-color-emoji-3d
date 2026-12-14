@@ -12,7 +12,7 @@ nix build github:hanaretamae/noto-fonts-color-emoji-3d
 
 The font is available at `result/share/fonts/truetype/NotoColorEmoji-3D.ttf`.
 
-See [Installation and updates](usage.en.md) for NixOS configuration, details of the CBDT/CBLC conversion, and automatic updates.
+See [Installation and updates](usage.md) for NixOS configuration, details of the CBDT/CBLC conversion, and automatic updates.
 
 ## License
 
