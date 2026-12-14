@@ -1,7 +1,7 @@
 {
   description = "Noto Color Emoji 3D for Linux";
 
-  inputs.nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+  inputs.nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
   outputs =
     { nixpkgs, ... }:
