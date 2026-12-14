@@ -1,5 +1,7 @@
 # 導入と更新
 
+[English](usage.en.md) · **日本語**
+
 ## NixOS
 
 flake の inputs に次を追加します。

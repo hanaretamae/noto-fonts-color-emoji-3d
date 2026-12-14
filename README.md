@@ -1,9 +1,19 @@
 # noto-fonts-color-emoji-3d
 
-[Google の Noto Emoji](https://github.com/googlefonts/noto-emoji) の国旗を含む 3D 版を、Linux 向けに CBDT/CBLC 形式で提供する Nix flake です。フォントのライセンスは [SIL Open Font License 1.1](OFL.txt) です。
+**English** · [日本語](README.ja.md)
+
+This Nix flake packages [Google’s Noto Emoji](https://github.com/googlefonts/noto-emoji) 3D artwork, including flags, for `x86_64-linux`. It preserves the original 128 px images and uses the same baseline as the standard Noto Color Emoji font to keep emoji aligned with surrounding text.
+
+## Build
 
 ```sh
 nix build github:hanaretamae/noto-fonts-color-emoji-3d
 ```
 
-[導入と更新](usage.md) に NixOS の設定、画像サイズとベースラインの扱い、自動更新の手順をまとめています。
+The font is available at `result/share/fonts/truetype/NotoColorEmoji-3D.ttf`.
+
+See [Installation and updates](usage.en.md) for NixOS configuration, details of the CBDT/CBLC conversion, and automatic updates.
+
+## License
+
+The font is licensed under the [SIL Open Font License 1.1](OFL.txt).
